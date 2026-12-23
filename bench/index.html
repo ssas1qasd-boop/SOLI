@@ -2785,7 +2785,7 @@ window.bdate = d => { const t = new Date(2026, 9, 24 + d); return String(t.getDa
       if (wk >= 3) row.querySelector('summary span').textContent = 'اليوم ' + (d - (wk === 7 ? 35 : wk === 6 ? 28 : wk === 5 ? 21 : wk === 4 ? 14 : 7)) + ' · ' + bdate(d);
       w.querySelector('.pk-days').appendChild(row);
       const n = w.querySelectorAll('.pk-day').length, np = w.querySelectorAll('.pk-list button').length;
-      w.querySelector('summary small').textContent = `عدد ${n} أيام · عدد ${np} برنامج`;
+      const s0 = (wk - 2) * 7 + 1; w.querySelector('summary small').innerHTML = `<bdi dir="ltr">${bdate(s0)} → ${bdate(s0 + 6)}</bdi><br>عدد ${n} أيام · عدد ${np} برنامج`;
     } else pk.appendChild(row); }); }
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && (!P || h !== P.id) && PROGS.some(p => p.id === h)) loadProgram(h); });
 setMode('cutaway');
